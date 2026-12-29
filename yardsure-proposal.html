@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YardSure: audit app proposal for NYK India</title>
+<meta name="claude:search" content="Mobile-first animated proposal for YardSure, a Flutter safety audit app and web admin panel for NYK India. Paper forms fly into a phone, app screens play, and the budget counts up.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd23f;--n:#0b1b3a;--c:#35e0c2;--p:#ff5c7a;--w:#fff;box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--n);color:var(--w);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:hidden;text-align:center}
+section{min-height:560px;padding:64px 22px;max-width:520px;margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px}
+h1{font-size:clamp(2.6rem,13vw,4rem);line-height:1.05;font-weight:800}
+h2{font-size:clamp(1.8rem,8vw,2.5rem);line-height:1.15;font-weight:800}
+p{color:#b9c6e4}
+.btn{background:var(--y);color:var(--n);font-weight:800;padding:15px 30px;border-radius:40px;text-decoration:none;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 0 12px #ffd23f22}}
+.stage{position:relative;width:300px;height:270px}
+.paper{position:absolute;left:110px;top:90px;width:80px;height:96px;border-radius:8px;background:#fff;color:var(--n);font-size:11px;font-weight:600;padding:44px 4px 0;animation:suck 4s ease-in infinite;animation-delay:var(--d)}
+.paper::before{content:"";position:absolute;inset:10px 10px auto;height:24px;background:repeating-linear-gradient(#9aa7c2 0 3px,transparent 3px 9px)}
+@keyframes suck{0%{transform:translate(var(--x),var(--t)) rotate(var(--r));opacity:0}15%,45%{transform:translate(var(--x),var(--t)) rotate(var(--r));opacity:1}80%,100%{transform:translate(0,0) rotate(0) scale(.1);opacity:0}}
+.app{position:absolute;left:100px;top:88px;width:100px;height:100px;border-radius:28px;background:var(--y);display:grid;place-items:center;font-size:46px;animation:gulp 4s infinite;z-index:2}
+@keyframes gulp{0%,60%,100%{transform:scale(1)}80%{transform:scale(1.3) rotate(-6deg);box-shadow:0 0 60px var(--y)}}
+.phone{width:264px;height:450px;border:9px solid #000;border-radius:42px;background:#f4f6fb;color:var(--n);overflow:hidden;position:relative;box-shadow:0 30px 60px #0008,0 0 70px #35e0c233}
+.screen{position:absolute;inset:0;padding:26px 16px;display:flex;flex-direction:column;gap:12px;transform:translateX(105%);transition:transform .6s cubic-bezier(.2,.9,.3,1.1);font-weight:600;font-size:14px}
+.screen.on{transform:none}
+.screen h3{font-size:19px;line-height:1.3}
+.row{background:#fff;border-radius:14px;padding:13px;display:flex;justify-content:space-between;box-shadow:0 3px 10px #0b1b3a14}
+.on .row{animation:slide .5s both}
+.on .row:nth-child(3){animation-delay:.25s}.on .row:nth-child(4){animation-delay:.5s}.on .row:nth-child(5){animation-delay:.75s}
+@keyframes slide{from{opacity:0;transform:translateY(30px)}}
+.good{color:#087a5c}.bad{color:#c9234a}
+.done{margin-top:auto;background:var(--n);color:#fff;border-radius:14px;padding:13px}
+.tabs{display:flex;gap:8px}
+.tabs button{width:52px;height:52px;border-radius:50%;border:2px solid #ffffff33;background:none;font-size:22px;cursor:pointer}
+.tabs button.on{background:var(--y);border-color:var(--y);transform:scale(1.12)}
+.flow{width:100%;display:flex;flex-direction:column;align-items:center}
+.node{width:100%;background:#16294f;border-radius:20px;padding:18px;font-weight:600}
+.node b{display:block;font-size:32px}
+.pipe{width:4px;height:60px;background:#ffffff22;position:relative}
+.pipe::after{content:"";position:absolute;left:-6px;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c);animation:drop 1.4s linear infinite}
+@keyframes drop{from{top:-6px}to{top:50px}}
+.panel{width:100%;background:#fff;color:var(--n);border-radius:24px;padding:20px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.kpis div{background:#eef1f9;border-radius:14px;padding:12px;font-size:12px}
+.kpis b{display:block;font-size:34px}
+.bars{display:flex;gap:10px;height:120px;align-items:flex-end}
+.bars i{flex:1;border-radius:8px 8px 0 0;background:var(--n);height:var(--h);transform-origin:bottom;transition:transform 1.2s cubic-bezier(.2,.9,.3,1.2)}
+.bars i:nth-child(even){background:var(--p)}
+.wins{width:100%;display:grid;gap:14px}
+.win{border-radius:20px;padding:20px;text-align:left;color:var(--n);font-weight:600;background:var(--c)}
+.win:nth-child(2){background:var(--y)}.win:nth-child(3){background:#ff9db0}
+.win s{opacity:.65;display:block}.win b{font-size:20px}
+.total{font-size:clamp(3.2rem,17vw,5rem);font-weight:800;color:var(--y)}
+details{width:100%;background:#16294f;border-radius:18px;padding:16px;text-align:left}
+summary{cursor:pointer;font-weight:600;text-align:center}
+li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff1f;list-style:none;font-size:14px}
+.plan{width:100%;border:2px solid #ffffff40;border-radius:24px;padding:22px 16px}.plan strong{font-size:18px}.plan .total{line-height:1.3;color:#35e0c2}.plan.best{border-color:var(--y);background:#ffd23f1a;box-shadow:0 0 40px #ffd23f55}.plan.best .total{color:var(--y)}
+.yes{background:none;padding:0;text-align:center}.yes summary{list-style:none;background:var(--y);color:var(--n);font-weight:800;border-radius:40px;padding:17px;animation:pulse 1.8s infinite}.yes summary::-webkit-details-marker{display:none}.yes[open] p{margin-top:22px;animation:slide .6s both}
+.calc{width:100%;background:#16294f;border-radius:24px;padding:22px 18px}.calc label{display:block;margin-top:16px;font-size:14px}.calc input{width:100%;accent-color:var(--y);height:32px}.calc .total{font-size:clamp(2.4rem,11vw,3.4rem)}
+footer{padding:30px 20px;background:#050d1f;font-size:13px;color:#b9c6e4}footer b{color:var(--y)}
+.js .r{opacity:0;transform:translateY(60px) scale(.92);transition:.7s cubic-bezier(.2,.9,.3,1.2)}
+.js .r.in{opacity:1;transform:none}
+.js .panel:not(.in) .bars i{transform:scaleY(0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.paper{display:none}}
+</style>
+</head>
+<body>
+<section>
+<h1>Ditch the forms. Tap. Done.</h1>
+<div class="stage" aria-hidden="true">
+<div class="paper" style="--x:-105px;--t:-75px;--r:-18deg;--d:0s">Parking</div>
+<div class="paper" style="--x:105px;--t:-65px;--r:15deg;--d:.12s">Speed</div>
+<div class="paper" style="--x:-100px;--t:65px;--r:12deg;--d:.24s">Safe gap</div>
+<div class="paper" style="--x:105px;--t:75px;--r:-14deg;--d:.36s">Unsafe acts</div>
+<div class="app">✅</div>
+</div>
+<p><strong>YardSure</strong> puts all four NYK India yard audits in one app.</p>
+<a class="btn" href="#demo">Watch it work</a>
+</section>
+
+<section id="demo">
+<h2 class="r">Your audit in a few taps</h2>
+<div class="phone r">
+<div class="screen on"><h3>🚗 Yard parking<br><small>Sample vehicle</small></h3><div class="row">Tyres <span class="good">✓ Pass</span></div><div class="row">Handbrake <span class="good">✓ Pass</span></div><div class="row">Ignition key <span class="good">✓ Stored</span></div><div class="done">Saved. Next vehicle</div></div>
+<div class="screen"><h3>🚦 Speed gun<br><small>Jetty, shift B</small></h3><div class="row">Allowed <b>30 km/h</b></div><div class="row">Actual <b class="bad">34 km/h</b></div><div class="row bad">⚠ Over the limit</div><div class="done">Flagged automatically</div></div>
+<div class="screen"><h3>🛑 Safe gap<br><small>Many drivers at once</small></h3><div class="row">Driver 1 <span class="good">✓</span></div><div class="row">Driver 2 <span class="good">✓</span></div><div class="row">Driver 3 <span class="bad">✕</span></div><div class="done">Session saved</div></div>
+<div class="screen"><h3>⚠️ Unsafe condition<br><small>UC_001</small></h3><div class="row">📷 Photo <span class="good">Added</span></div><div class="row">Area <b>Gate 2</b></div><div class="row">Status <b class="bad">Open</b></div><div class="done">Tracked until closed</div></div>
+</div>
+<div class="tabs r"><button class="on" aria-label="Parking">🚗</button><button aria-label="Speed">🚦</button><button aria-label="Safe gap">🛑</button><button aria-label="Unsafe condition">⚠️</button></div>
+</section>
+
+<section>
+<h2 class="r">From yard to manager, no retyping</h2>
+<div class="flow r"><div class="node"><b>📱</b>Auditor taps submit</div><div class="pipe"></div><div class="node"><b>☁️</b>Saved in one database</div><div class="pipe"></div><div class="node"><b>💻</b>Manager sees it on the web</div></div>
+</section>
+
+<section>
+<h2 class="r">Your whole yard on one screen</h2>
+<div class="panel r">
+<div class="kpis"><div><b data-n="248">248</b>Audits this week</div><div><b class="bad" data-n="17">17</b>Failed checks</div><div><b class="good" data-n="92" data-s="%">92%</b>Compliance</div><div><b data-n="6">6</b>Open issues</div></div>
+<div class="bars" aria-hidden="true"><i style="--h:50%"></i><i style="--h:72%"></i><i style="--h:60%"></i><i style="--h:95%"></i><i style="--h:80%"></i><i style="--h:66%"></i></div>
+</div>
+<p>Web admin panel preview with sample data.</p>
+</section>
+
+<section>
+<h2 class="r">Life gets easier</h2>
+<div class="wins">
+<div class="win r"><s>Four separate forms</s><b>One app for everything</b></div>
+<div class="win r"><s>Hunting through sheets</s><b>Search and find records</b></div>
+<div class="win r"><s>Chasing pending issues</s><b>See what is open and overdue</b></div>
+</div>
+</section>
+
+<section>
+<h2 class="r">Choose your plan</h2>
+<div class="plan best r"><strong>With admin panel</strong><div class="total" data-n="72500" data-p="₹">₹72,500</div>Mobile app plus web dashboard, reports and tracking for management</div>
+<div class="plan r"><strong>Without admin panel</strong><div class="total" data-n="57500" data-p="₹">₹57,500</div>Mobile app and backend only. No web dashboard or web reports</div>
+<details class="r"><summary>See what’s included</summary><ul>
+<li>Flutter mobile app <b>₹20,000</b></li><li>Node.js backend and APIs <b>₹20,000</b></li><li>Web admin panel (first plan only) <b>₹15,000</b></li><li>AWS server and SSL <b>₹10,000</b></li><li>Play Store publishing <b>₹5,000</b></li><li>Play Store account <b>₹2,500</b></li></ul></details>
+<p><small>Domain and recurring AWS charges are confirmed separately. <br><b>Maintenance note:</b> yearly maintenance is optional and extra: ₹12,000 per year with the admin panel, ₹10,000 per year without it.</small></p>
+</section>
+
+<section>
+<div class="calc r"><strong>⏱ Save staff hours. What is that worth?</strong>
+<label>Hours saved each week: <b id="hv">10</b><input id="h" type="range" min="1" max="40" value="10"></label>
+<label>Staff cost per hour: <b id="cv">₹200</b><input id="c" type="range" min="50" max="500" step="10" value="200"></label>
+<div class="total" id="out">₹1,04,000</div>a year. An example only: move the sliders to match your team.</div>
+<h2 class="r">Ready to do more and earn more? 📈</h2>
+<p class="r">Save time on paperwork. Fix problems faster. Keep your yard moving, so your business has more room to earn.</p>
+<div class="wins">
+<div class="win r"><b>See it</b><br>Capture the issue where it happens</div>
+<div class="win r"><b>Own it</b><br>Name who is responsible</div>
+<div class="win r"><b>Close it</b><br>Track it until it is done</div>
+</div>
+<details class="yes r"><summary>Yes, I’m ready to start 🚀</summary><p>Wonderful! Tell Dhruti which plan you choose, and we will begin with your checklists and users.</p></details>
+</section>
+<footer>Built with ♥ by <b>Dhruti</b><br>© 2026 Dhruti. All rights reserved.</footer>
+<script>
+const $=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const screens=$('.screen'),tabs=$('.tabs button');let i=0,timer;
+function show(n){i=n;screens.forEach((s,k)=>s.classList.toggle('on',k==n));tabs.forEach((t,k)=>t.classList.toggle('on',k==n))}
+function play(){clearInterval(timer);if(!still)timer=setInterval(()=>show((i+1)%4),2800)}
+tabs.forEach((t,k)=>t.onclick=()=>{show(k);play()});play();
+function count(el){const end=+el.dataset.n,t0=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1400));el.textContent=(el.dataset.p||'')+Math.round(end*k).toLocaleString('en-IN')+(el.dataset.s||'');if(k<1)requestAnimationFrame(f)})(t0)}
+if('IntersectionObserver'in window){document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');if(!still)[e.target,...e.target.querySelectorAll('[data-n]')].filter(x=>x.dataset.n).forEach(count)}),{threshold:.15});
+$('.r').forEach(e=>io.observe(e))}
+const h=document.getElementById('h'),c=document.getElementById('c');
+h.oninput=c.oninput=()=>{document.getElementById('hv').textContent=h.value;document.getElementById('cv').textContent='₹'+c.value;document.getElementById('out').textContent='₹'+(h.value*c.value*52).toLocaleString('en-IN')};
+</script>
+</body>
+</html>
